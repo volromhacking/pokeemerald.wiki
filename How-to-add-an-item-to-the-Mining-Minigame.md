@@ -15,7 +15,32 @@ dummy_item.png
 dummy_item.pal
 ```
 
-# Step 2: 
+# Step 2: Adding define constants
+Our next step is really important! See, we have some 16x16 tiles in our sprite, that we want the game to ignore, if they are dug up. So we have to specify the vertical and horizontal length of the item + the real amount of tiles you need to dig up. \
+So in `include/constants/excavation.h`, add the following: \
+(_the `ITEMID` is used to refer to the item in late code_)
+
+```diff
+...
+#define ITEMID_REVIVE_MAX               8
+#define REVIVE_MAX_TOTAL_TILES          9
+#define REVIVE_MAX_TILE_AMOUNT_RIGHT    2
+#define REVIVE_MAX_TILE_AMOUNT_BOTTOM   2
+
+#define ITEMID_EVER_STONE               9
+#define EVER_STONE_TOTAL_TILES          8
+#define EVER_STONE_TILE_AMOUNT_RIGHT    3
+#define EVER_STONE_TILE_AMOUNT_BOTTOM   1
+
++ #define ITEMID_DUMMY_ITEM             10
++ #define DUMMY_ITEM_TOTAL_TILES        7
++ #define DUMMY_ITEM_TILE_AMOUNT_RIGHT  2
++ #define DUMMY_ITEM_TILE_AMOUNT_BOTTOM 2
+```
+
+`DUMMY_ITEM_TILE_AMOUNT_RIGHT` and `DUMMY_ITEM_TILE_AMOUNT_BOTTOM` are counted like this: \
+![dummy_item](https://github.com/Voluptua/pokeemerald/assets/80710668/6c2e86b7-2d9e-4f90-9b52-a89d032294db)
+ 
 
 # Step 3: Adding gfx to the code
 
