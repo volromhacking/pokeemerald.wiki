@@ -37,10 +37,18 @@ So in `include/constants/excavation.h`, add the following: \
 + #define DUMMY_ITEM_TILE_AMOUNT_RIGHT  2
 + #define DUMMY_ITEM_TILE_AMOUNT_BOTTOM 2
 ```
+Make sure that you update `EXCAVATION_ITEM_COUNT` to the `ITEMID` with the biggest value: 
+
+```diff
+- #define EXCAVATION_ITEM_COUNT ITEMID_REVIVE_MAX
++ #define EXCAVATION_ITEM_COUNT ITEMID_DUMMY_ITEM
+```
 
 `DUMMY_ITEM_TILE_AMOUNT_RIGHT` and `DUMMY_ITEM_TILE_AMOUNT_BOTTOM` are counted like this: \
 ![dummy_item](https://github.com/Voluptua/pokeemerald/assets/80710668/6c2e86b7-2d9e-4f90-9b52-a89d032294db)
  
+And `DUMMY_ITEM_TOTAL_TILES` is counted like this: \
+![dummy_item](https://github.com/Voluptua/pokeemerald/assets/80710668/253cdc09-9a69-475a-b752-4b8ace924037)
 
 # Step 3: Adding gfx to the code
 
