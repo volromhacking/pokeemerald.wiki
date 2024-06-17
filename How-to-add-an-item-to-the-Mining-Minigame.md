@@ -84,8 +84,60 @@ static const struct CompressedSpriteSheet sSpriteSheet_ItemEverStone[] = {
 + };
 ```
 
+In `ExcavationUtil_GetTotalTileAmount(u8 itemId)`, add this:
 ```diff
+...
+case ITEMID_EVER_STONE:
+      return EVER_STONE_TOTAL_TILES;
+      break;
++ case ITEMID_DUMMY_ITEM:
++      return DUMMY_ITEM_TOTAL_TILES;
++      break;
+    default: 
+      return 0;
+      break;
+...
+```
 
+In `GetCorrectPalette(u32 TileTag)`, add this:
+```diff
+case TAG_ITEM_STAR_PIECE:
+      return gItemStarPiecePal;
+      break;
++ case TAG_ITEM_DUMMY_ITEM:
++      return gItemDummyItemPal;
++      break;
+```
+
+# Step 4: Adding item to rarity table
+
+My mining minigame has 3 rarities.
+* `RARITY_COMMON`
+* `RARITY_UNCOMMON`
+* `RARITY_RARE`
+
+I am gonna add my item to the uncommon rarity. (These structs are located in `src/excavation.c`)
+
+```diff
+static const struct ItemRarity ItemRarityTable_Common[] = {
+  {ITEMID_HEART_SCALE, RARITY_COMMON},
+  {ITEMID_RED_SHARD, RARITY_COMMON},
+  {ITEMID_BLUE_SHARD, RARITY_COMMON},
+};
+
+static const struct ItemRarity ItemRarityTable_Uncommon[] = {
+  {ITEMID_IRON_BALL, RARITY_RARE},
+  {ITEMID_HARD_STONE, RARITY_RARE},
+  {ITEMID_REVIVE, RARITY_RARE},
+  {ITEMID_EVER_STONE, RARITY_RARE},
++  {ITEMID_DUMMY_ITEM, RARITY_RARE},
+};
+
+static const struct ItemRarity ItemRarityTable_Rare[] = {
+  {ITEMID_STAR_PIECE, RARITY_RARE},
+  {ITEMID_DAMP_ROCK, RARITY_RARE},
+  {ITEMID_REVIVE_MAX, RARITY_RARE},
+};
 ```
 
 
