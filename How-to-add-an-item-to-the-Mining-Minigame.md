@@ -22,9 +22,17 @@ Make these changes in `src/excavation.c`:
 #define TAG_ITEM_IRON_BALL  10
 #define TAG_ITEM_REVIVE_MAX 11
 #define TAG_ITEM_EVER_STONE 12
-+#define TAG_ITEM_DUMMY_ITEM 13
++ #define TAG_ITEM_DUMMY_ITEM 13
 ```
 _(make sure that the tag value is unique!)_
 
+
+```diff
+const u32 gItemEverStoneGfx[] = INCBIN_U32("graphics/excavation/items/ever_stone.4bpp.lz");
+const u16 gItemEverStonePal[] = INCBIN_U16("graphics/excavation/items/ever_stone.gbapal");
+
++ const u32 gItemDummyItemGfx[] = INCBIN_U32("graphics/excavation/items/dummy_item.4bpp.lz");
++ const u16 gItemDummyItemPal[] = INCBIN_U16("graphics/excavation/items/dummy_item.gbapal");
+```
 
 
