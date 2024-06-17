@@ -140,6 +140,8 @@ static const struct ItemRarity ItemRarityTable_Rare[] = {
 };
 ```
 
+# Step 4: Todo(Complicated stuff, starting at line 1718 or basically at function `DrawItemSprite`)
+
 
 
 
