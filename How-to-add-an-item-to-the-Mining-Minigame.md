@@ -13,7 +13,9 @@ dummy_item.png
 dummy_item.pal
 ```
 
-# Step 2: Adding gfx to the code
+# Step 2: 
+
+# Step 3: Adding gfx to the code
 
 Make these changes in `src/excavation.c`: 
 
@@ -34,5 +36,23 @@ const u16 gItemEverStonePal[] = INCBIN_U16("graphics/excavation/items/ever_stone
 + const u32 gItemDummyItemGfx[] = INCBIN_U32("graphics/excavation/items/dummy_item.4bpp.lz");
 + const u16 gItemDummyItemPal[] = INCBIN_U16("graphics/excavation/items/dummy_item.gbapal");
 ```
+
+```diff
+static const struct CompressedSpriteSheet sSpriteSheet_ItemEverStone[] = {
+  {gItemEverStoneGfx, 64*64/2, TAG_ITEM_EVER_STONE},
+  {NULL},
+};
++ 
++ static const struct CompressedSpriteSheet sSpriteSheet_ItemDummyItem[] = {
++   {gItemDummyItemGfx, 64*64/2, TAG_ITEM_DUMMY_ITEM},
++   {NULL},
++ };
+```
+
+```diff
+
+```
+
+
 
 
